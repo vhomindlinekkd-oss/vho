@@ -57,45 +57,66 @@ export default function EventsPage() {
       const startOfMonth = new Date(date.getFullYear(), date.getMonth(), 1).toISOString();
       const endOfMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0, 23, 59, 59).toISOString();
 
-      const response = await fetch(
-        `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${GOOGLE_API_KEY}&timeMin=${startOfMonth}&timeMax=${endOfMonth}&singleEvents=true&orderBy=startTime`
-      );
-      
-      if (!response.ok) {
-        console.warn("Could not fetch Google Calendar events. Using mock schedule.");
-        setEvents(MOCK_SESSIONS.filter(s => s.month === date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()));
-        return;
-      }
-      
-      const data = await response.json();
-      
-      if (!data.items || data.items.length === 0) {
-        setEvents([]);
-        return;
+      const targetMonth = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+      const targetYear = date.getFullYear();
+      const combined: any[] = [];
+
+      try {
+        const localRes = await fetch('/api/sessions', { cache: 'no-store' });
+        if (localRes.ok) {
+          const localData = await localRes.json();
+          const localSessions = (localData.sessions || [])
+            .filter((s: any) => String(s.month || '').toUpperCase() === targetMonth && Number(s.year || targetYear) === targetYear)
+            .map((s: any) => ({
+              id: s.id,
+              dateFull: `${s.day} ${s.month} ${s.year || targetYear}`,
+              day: Number(s.day),
+              month: String(s.month).toUpperCase(),
+              year: Number(s.year || targetYear),
+              timeRange: s.time,
+              title: s.title,
+              status: 'SCHEDULED',
+              location: s.location || 'VARNADHAARA CENTER',
+              link: s.link || '/contact',
+            }));
+          combined.push(...localSessions);
+        }
+      } catch {
+        // Ignore local sessions error
       }
 
-      const transformed = data.items.map((item: any) => {
-        const start = new Date(item.start.dateTime || item.start.date);
-        const end = new Date(item.end.dateTime || item.end.date);
-        
-        return {
-          id: item.id,
-          dateFull: start.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(),
-          day: start.getDate(),
-          month: start.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-          year: start.getFullYear(),
-          timeRange: `${start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} IST`,
-          title: item.summary || 'VHO Session',
-          status: 'LIVE',
-          location: item.location || 'VARNADHAARA CENTER',
-          link: item.htmlLink
-        };
-      });
+      try {
+        const response = await fetch(
+          `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${GOOGLE_API_KEY}&timeMin=${startOfMonth}&timeMax=${endOfMonth}&singleEvents=true&orderBy=startTime`,
+          { cache: 'no-store' }
+        );
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            const transformed = data.items.map((item: any) => {
+              const start = new Date(item.start.dateTime || item.start.date);
+              const end = new Date(item.end.dateTime || item.end.date);
+              return {
+                id: item.id,
+                dateFull: start.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(),
+                day: start.getDate(),
+                month: start.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+                year: start.getFullYear(),
+                timeRange: `${start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} IST`,
+                title: item.summary || 'VHO Session',
+                status: 'LIVE',
+                location: item.location || 'VARNADHAARA CENTER',
+                link: item.htmlLink,
+              };
+            });
+            combined.push(...transformed);
+          }
+        }
+      } catch {
+        // Ignore calendar fetch error
+      }
 
-      setEvents(transformed);
-    } catch (err: any) {
-      console.error("Calendar Sync Error:", err);
-      setEvents(MOCK_SESSIONS.filter(s => s.month === date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()));
+      setEvents(combined);
     } finally {
       setLoading(false);
     }
@@ -252,7 +273,11 @@ export default function EventsPage() {
               </div>
 
               <div className="space-y-6 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
-                {events.length > 0 ? events.map((session) => (
+                {loading && events.length === 0 ? (
+                  <div className="text-center py-20 bg-white rounded-[2.5rem] border border-primary/10">
+                    <p className="text-muted-foreground font-bold uppercase tracking-widest text-[14px]">Loading sessions...</p>
+                  </div>
+                ) : events.length > 0 ? events.map((session) => (
                   <div 
                     key={session.id} 
                     className="group relative flex bg-white rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden shadow-xl border border-primary/5 transition-all hover:-translate-y-1"

@@ -63,64 +63,80 @@ export default function NewsPage() {
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
 
+  const loadBloggerJsonp = (blogUrl: string) =>
+    new Promise<any[]>((resolve) => {
+      const cbName = `__vhoBloggerCb_${Date.now()}`;
+      const script = document.createElement('script');
+      const timer = setTimeout(() => {
+        delete (window as any)[cbName];
+        script.remove();
+        resolve([]);
+      }, 6000);
+      (window as any)[cbName] = (json: any) => {
+        clearTimeout(timer);
+        delete (window as any)[cbName];
+        script.remove();
+        const entries = json?.feed?.entry || [];
+        resolve(
+          entries.map((entry: any) => {
+            const altLink = (entry.link || []).find((l: any) => l.rel === 'alternate')?.href || blogUrl;
+            const contentHtml = entry.content?.$t || entry.summary?.$t || '';
+            const imgMatch = contentHtml.match(/<img[^>]+src="([^">]+)"/);
+            return {
+              id: entry.id?.$t || altLink,
+              title: entry.title?.$t || 'Untitled Post',
+              published: entry.published?.$t
+                ? new Date(entry.published.$t).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+                : '',
+              url: altLink,
+              snippet: contentHtml.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200),
+              thumbnail: imgMatch ? imgMatch[1] : 'https://res.cloudinary.com/sts56red/image/upload/v1795592712/1128202412331667.webp',
+              author: entry.author?.[0]?.name?.$t || 'VHO Blogger',
+              commentCount: 0,
+            };
+          })
+        );
+      };
+      script.src = `${blogUrl.replace(/\/+$/, '')}/feeds/posts/default?alt=json-in-script&max-results=12&callback=${cbName}`;
+      script.onerror = () => {
+        clearTimeout(timer);
+        delete (window as any)[cbName];
+        script.remove();
+        resolve([]);
+      };
+      document.body.appendChild(script);
+    });
+
   const fetchBlogPosts = useCallback(async () => {
     setLoading(true);
     setError(null);
+    let blogUrl = 'https://vhomindlinekkd.blogspot.com';
     try {
-      // Automatic fallback if the ID is clearly a placeholder
-      if (BLOG_ID === '3190875643521098765') {
-        setPosts(MOCK_POSTS);
-        return;
+      const response = await fetch('/api/blogs');
+      if (response.ok) {
+        const data = await response.json();
+        if (data.bloggerUrl) blogUrl = data.bloggerUrl;
+        if (Array.isArray(data.posts) && data.posts.length > 0) {
+          setPosts(
+            data.posts.map((p: any) => ({
+              id: p.id,
+              title: p.title,
+              published: p.published ? new Date(p.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
+              url: p.link,
+              snippet: p.summary,
+              thumbnail: 'https://res.cloudinary.com/sts56red/image/upload/v1795592712/1128202412331667.webp',
+              author: 'VHO Blogger',
+              commentCount: 0,
+            }))
+          );
+          return;
+        }
       }
-
-      const response = await fetch(
-        `https://www.googleapis.com/blogger/v3/blogs/${BLOG_ID}/posts?key=${GOOGLE_API_KEY}&maxResults=6`
-      );
-
-      if (!response.ok) {
-        console.warn("Blogger API unavailable. Falling back to mock data.");
-        setPosts(MOCK_POSTS);
-        return;
-      }
-
-      const data = await response.json();
-      
-      if (!data.items || data.items.length === 0) {
-        setPosts(MOCK_POSTS);
-        return;
-      }
-
-      const transformed = data.items.map((post: any) => {
-        // Extract image from post content if no thumbnail is provided
-        const imgMatch = post.content.match(/<img[^>]+src="([^">]+)"/);
-        const thumbnail = imgMatch ? imgMatch[1] : 'https://picsum.photos/seed/vho-blog/800/600';
-        
-        // Strip HTML tags for the snippet
-        const snippet = post.content
-          .replace(/<[^>]*>/g, ' ')
-          .substring(0, 160)
-          .trim() + '...';
-
-        return {
-          id: post.id,
-          title: post.title,
-          published: new Date(post.published).toLocaleDateString('en-IN', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
-          }),
-          url: post.url,
-          snippet: snippet,
-          thumbnail: thumbnail,
-          author: post.author?.displayName || 'VHO Team',
-          commentCount: post.replies?.totalItems || 0
-        };
-      });
-
-      setPosts(transformed);
-    } catch (err: any) {
-      console.error("Critical Blogger Sync Error:", err);
-      setPosts(MOCK_POSTS);
+      const jsonpPosts = await loadBloggerJsonp(blogUrl);
+      setPosts(jsonpPosts);
+    } catch {
+      const jsonpPosts = await loadBloggerJsonp(blogUrl);
+      setPosts(jsonpPosts);
     } finally {
       setLoading(false);
     }

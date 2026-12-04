@@ -11,7 +11,8 @@ import {
   X, 
   Activity,
   Clock,
-  Images
+  Images,
+  Star
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/layout/Navbar';
@@ -34,6 +35,8 @@ export default function LandingPage() {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [upcomingEvents, setUpcomingEvents] = useState<any[]>([]);
+  const [testimonials, setTestimonials] = useState<any[]>([]);
+  const [googleReviewsUrl, setGoogleReviewsUrl] = useState('https://maps.app.goo.gl/6QHhN3RUqsynaNKP7');
 
   useEffect(() => {
     fetch('/api/sessions')
@@ -42,6 +45,13 @@ export default function LandingPage() {
         if (Array.isArray(data.sessions)) {
           setUpcomingEvents(data.sessions.slice(0, 3));
         }
+      })
+      .catch(() => {});
+    fetch('/api/testimonials')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.testimonials)) setTestimonials(data.testimonials);
+        if (data.googleReviewsUrl) setGoogleReviewsUrl(data.googleReviewsUrl);
       })
       .catch(() => {});
   }, []);
@@ -92,28 +102,45 @@ export default function LandingPage() {
   ];
 
   const fetchCalendarEvents = useCallback(async () => {
+    const merged: any[] = [];
+    try {
+      const localRes = await fetch('/api/sessions', { cache: 'no-store' });
+      if (localRes.ok) {
+        const localData = await localRes.json();
+        if (Array.isArray(localData.sessions)) {
+          merged.push(...localData.sessions);
+        }
+      }
+    } catch {
+      // Ignore local fetch errors
+    }
     try {
       const response = await fetch(
-        `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${GOOGLE_API_KEY}&timeMin=${new Date().toISOString()}&singleEvents=true&orderBy=startTime&maxResults=3`
+        `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?key=${GOOGLE_API_KEY}&timeMin=${new Date().toISOString()}&singleEvents=true&orderBy=startTime&maxResults=3`,
+        { cache: 'no-store' }
       );
-      if (!response.ok) throw new Error('Calendar fetch failed');
-      const data = await response.json();
-      if (data.items && data.items.length > 0) {
-        const transformed = data.items.map((item: any) => {
-          const start = new Date(item.start.dateTime || item.start.date);
-          return {
-            id: item.id,
-            title: item.summary || 'VHO Session',
-            day: start.getDate(),
-            month: start.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-            time: start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            link: item.htmlLink
-          };
-        });
-        setUpcomingEvents(transformed);
+      if (response.ok) {
+        const data = await response.json();
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          const transformed = data.items.map((item: any) => {
+            const start = new Date(item.start.dateTime || item.start.date);
+            return {
+              id: item.id,
+              title: item.summary || 'VHO Session',
+              day: start.getDate(),
+              month: start.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+              time: start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              link: item.htmlLink || '/events',
+            };
+          });
+          merged.push(...transformed);
+        }
       }
-    } catch (error) {
-      console.error("Error fetching calendar:", error);
+    } catch {
+      // Ignore calendar network errors silently
+    }
+    if (merged.length > 0) {
+      setUpcomingEvents(merged.slice(0, 3));
     }
   }, []);
 
@@ -339,6 +366,39 @@ export default function LandingPage() {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28 bg-white border-t border-primary/5">
+        <div className="container max-w-6xl mx-auto px-4 text-center">
+          <span className="text-[14px] font-black tracking-[0.4em] text-muted-foreground uppercase mb-3 block">Community Voices</span>
+          <h2 className="mb-4 font-black text-primary uppercase text-[28px] md:text-[38px]">Client Testimonials &amp; Google Reviews</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-12 text-[16px] md:text-[18px] font-medium">
+            Verified experiences from families and patients across Kakinada &amp; East Godavari.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left mb-10">
+            {testimonials.map((rev) => (
+              <div key={rev.id} className="bg-muted/15 border border-primary/10 rounded-3xl p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                  <div className="flex items-center gap-1 text-amber-500 mb-3">
+                    {Array.from({ length: rev.rating || 5 }).map((_, idx) => (
+                      <Star key={idx} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <p className="text-foreground/85 text-[15px] leading-relaxed mb-4">&ldquo;{rev.text}&rdquo;</p>
+                </div>
+                <div className="border-t border-primary/10 pt-3 flex items-center justify-between">
+                  <span className="font-black text-primary uppercase text-sm">{rev.name}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{rev.source}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Link href={googleReviewsUrl} target="_blank" rel="noopener noreferrer">
+            <Button size="lg" variant="outline" className="rounded-full border-2 border-primary/20 text-primary hover:bg-primary/5 px-8 font-black h-12 uppercase tracking-tighter text-[15px]">
+              View &amp; Write Google Review <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
         </div>
       </section>
 

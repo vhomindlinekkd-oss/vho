@@ -6,9 +6,13 @@ import { WhatsAppBot } from '@/components/layout/WhatsAppBot';
 import { use } from 'react';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://varnadhaara.com'),
   title: 'Varnadhaara Health Organization | Best Geriatric Care & Holistic Therapy in Kakinada',
   description: 'Led by Seva Ratna awardee Dr. Nandika Mahalakshmi Kumar, VHO integrates modern medicine with ancient holistic wisdom. Expert geriatric care, Reiki, psychotherapy, and Bach Flower therapy in Kakinada, East Godavari, Andhra Pradesh.',
   keywords: 'Geriatric care Kakinada, Home nursing services East Godavari, Reiki healing Andhra Pradesh, Psychotherapy Kakinada, Dr. Nandika Mahalakshmi Kumar, Holistic wellness center, Bach Flower therapy India, VHO Kakinada, psychological consultancy Kakinada',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     title: 'Varnadhaara Health Organization | Holistic & Geriatric Excellence',
     description: 'Transforming lives through compassionate care and ancient healing wisdom in Kakinada.',
@@ -16,14 +20,21 @@ export const metadata: Metadata = {
     siteName: 'Varnadhaara Health Organization',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: '/icon.png', width: 400, height: 350, alt: 'Varnadhaara Health Organization' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Varnadhaara Health Organization | Holistic & Geriatric Care in Kakinada',
+    description: 'Expert geriatric care, home nursing, Reiki, psychotherapy, and holistic wellness in Kakinada.',
+    images: ['/icon.png'],
   },
   icons: {
     icon: [
-      { url: 'https://framerusercontent.com/images/Ha1gL06c5HabEEdIESUpJA3tw.png?width=400&height=350', sizes: '32x32', type: 'image/png' },
-      { url: 'https://framerusercontent.com/images/Ha1gL06c5HabEEdIESUpJA3tw.png?width=400&height=350', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.png', type: 'image/png' },
     ],
     apple: [
-      { url: 'https://framerusercontent.com/images/Ha1gL06c5HabEEdIESUpJA3tw.png?width=400&height=350', sizes: '180x180', type: 'image/png' },
+      { url: '/apple-icon.png', type: 'image/png' },
     ],
   },
 };

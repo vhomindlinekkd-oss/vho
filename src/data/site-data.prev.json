@@ -1,0 +1,337 @@
+{
+  "sessions": [
+    {
+      "id": "sess-1796393614405",
+      "title": "test",
+      "month": "DEC",
+      "day": "20",
+      "year": "2026",
+      "time": "10:00 AM - 11:30 AM",
+      "location": "VHO Holistic Center, Kakinada",
+      "category": "Holistic Therapy",
+      "link": "/contact"
+    }
+  ],
+  "inquiries": [],
+  "pages": {
+    "about": {
+      "title": "About Varnadhaara Health Organization",
+      "subtitle": "Compassion, Dignity & Holistic Healing in Kakinada",
+      "description": "Led by Dr. Nandika Mahalakshmi Kumar, VHO is a registered NGO dedicated to geriatric care, home nursing, psychological consultancy, and holistic therapies.",
+      "imageUrl": "/uploads/1796362765475-6c3974c55a1c470788a02762496343e0.jpg"
+    },
+    "services": {
+      "title": "Our Spectrum of Care",
+      "subtitle": "Holistic & Clinical Therapies",
+      "description": "From Geriatric Care and Home Nursing to Reiki, Sujok, Bach Flower Therapy, Yoga, and Psychotherapy.",
+      "imageUrl": ""
+    },
+    "team": {
+      "title": "Our Experts & Leadership",
+      "subtitle": "Dedicated Healers & Specialists",
+      "description": "Meet our multidisciplinary team of psychologists, geriatric care specialists, and holistic therapists.",
+      "imageUrl": ""
+    },
+    "news": {
+      "title": "Awareness Blogs & Updates",
+      "subtitle": "Health Education & Community Stories",
+      "description": "Articles, wellness guides, and updates from our community outreach programs in Kakinada.",
+      "imageUrl": ""
+    },
+    "contact": {
+      "title": "Contact & Session Booking",
+      "subtitle": "We Are Here to Help",
+      "description": "Reach out to schedule a consultation, home nursing visit, or holistic therapy session.",
+      "imageUrl": ""
+    }
+  },
+  "services": [
+    {
+      "id": "srv-1",
+      "title": "Geriatric Care",
+      "category": "Elderly Excellence",
+      "description": "Specialized dignified care, mobility support, and daily wellness monitoring for senior citizens.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-2",
+      "title": "Home & Old Age Care",
+      "category": "Home Nursing",
+      "description": "Compassionate in-home nursing, post-hospitalization recovery, and assisted living support.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-3",
+      "title": "Reiki Healing",
+      "category": "Holistic Therapy",
+      "description": "Energy balancing and stress relief through traditional Usui Reiki healing.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-4",
+      "title": "Prosperity Reiki",
+      "category": "Holistic Therapy",
+      "description": "Targeted energy alignment for emotional clarity, abundance, and inner peace.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-5",
+      "title": "Sujok Therapy",
+      "category": "Holistic Therapy",
+      "description": "Acupressure and seed therapy on hands and feet for natural pain and stress management.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-6",
+      "title": "Bach Flower Therapy",
+      "category": "Emotional Wellness",
+      "description": "Gentle natural flower essences to restore emotional balance and mental calm.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-7",
+      "title": "Yoga Therapy",
+      "category": "Mind & Body",
+      "description": "Therapeutic postures, pranayama, and guided relaxation tailored to individual health needs.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-8",
+      "title": "Psychotherapy",
+      "category": "Psychological Consultancy",
+      "description": "Professional counseling and evidence-based psychological support for individuals and families.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-9",
+      "title": "NLP Training",
+      "category": "Mindset & Growth",
+      "description": "Neuro-Linguistic Programming techniques for overcoming limiting beliefs and building resilience.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-10",
+      "title": "Gratitude Therapy",
+      "category": "Emotional Wellness",
+      "description": "Structured gratitude practices to improve mental well-being and positive outlook.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-11",
+      "title": "Womb School",
+      "category": "Maternal Wellness",
+      "description": "Holistic prenatal guidance, mindfulness, and emotional support for expectant mothers.",
+      "imageUrl": ""
+    },
+    {
+      "id": "srv-12",
+      "title": "School Counselling",
+      "category": "Youth Support",
+      "description": "Academic stress management, behavioral guidance, and emotional support for students.",
+      "imageUrl": ""
+    }
+  ],
+  "team": [
+    {
+      "id": "team-1",
+      "name": "N B MAANASA",
+      "role": "President",
+      "bio": "Executive Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-2",
+      "name": "Sandhya Raju",
+      "role": "Vice President",
+      "bio": "Executive Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-3",
+      "name": "Raju PSSN",
+      "role": "Treasurer",
+      "bio": "Executive Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-4",
+      "name": "Nandika Jyothi Anand",
+      "role": "Executive Member",
+      "bio": "Executive Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-5",
+      "name": "Dr.NBR Sharma M.D",
+      "role": "Kakinada",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-6",
+      "name": "Dr.Venakat Rao M.D",
+      "role": "Kakinada",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-7",
+      "name": "Jawaharlal Nehru",
+      "role": "Deputy collector",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-8",
+      "name": "N.Vijay Krishna Rao DSP",
+      "role": "Hyderabad",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-9",
+      "name": "Dr. M Srinivas Rao",
+      "role": "Cardiologist",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-10",
+      "name": "Prof. Jayanthu",
+      "role": "HoD IIT",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-11",
+      "name": "Samatha IRS",
+      "role": "Chennai",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-12",
+      "name": "Srividya",
+      "role": "Mumbai",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-13",
+      "name": "Srivinal malik",
+      "role": "Gujarat",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-14",
+      "name": "Dr. Visalakshmi MBBS",
+      "role": "Orissa",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-15",
+      "name": "Dr. Aneela Priya",
+      "role": "DM(Gastro)",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-16",
+      "name": "Dr. Sahit",
+      "role": "Oncologist",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-17",
+      "name": "Dr. Jahnavi",
+      "role": "USA",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-18",
+      "name": "Dr Vishanvi",
+      "role": "UK",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-19",
+      "name": "Rayudubabu K",
+      "role": "Riyadh",
+      "bio": "Advisory Board",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-20",
+      "name": "Dr. Nandika Mahalakshmi Kumar",
+      "role": "Psychologist & Counselor (Founder)",
+      "bio": "Clinical & Holistic Team",
+      "imageUrl": "/uploads/1796372922576-6c3974c55a1c470788a02762496343e0.jpg"
+    },
+    {
+      "id": "team-21",
+      "name": "Dr. Hyma Prasad",
+      "role": "Dietitian & Yoga Trainer",
+      "bio": "Clinical & Holistic Team",
+      "imageUrl": "",
+      "website": "https://hymavathi.com/"
+    },
+    {
+      "id": "team-22",
+      "name": "Dr. Jahnavi",
+      "role": "Physiotherapist",
+      "bio": "Clinical & Holistic Team",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-23",
+      "name": "Dr. Seshu Kumari",
+      "role": "Medical Consultant",
+      "bio": "Clinical & Holistic Team",
+      "imageUrl": ""
+    },
+    {
+      "id": "team-24",
+      "name": "Dr. Vinjarupu Janardhan",
+      "role": "Psychologist",
+      "bio": "Clinical & Holistic Team",
+      "imageUrl": ""
+    }
+  ],
+  "settings": {
+    "orgName": "VARNADHAARA Health Organization",
+    "tagline": "Ancient wisdom meets modern care. Eliminating health disparities in Kakinada through compassionate holistic healing.",
+    "whatsappNumber": "919030111973",
+    "email": "vhomindlinekkd@gmail.com",
+    "address": "Kakinada, Andhra Pradesh",
+    "facebookUrl": "https://www.facebook.com/people/Varnna-Dhaara-Health-Organization/61582848609707/",
+    "instagramUrl": "https://www.instagram.com/varnnadhaara/",
+    "youtubeUrl": "https://www.youtube.com/@varnnadhaarahealthorganizatioi",
+    "heroTitle": "Pioneering Geriatric Care",
+    "heroAccent": "& Holistic Healing.",
+    "heroDescription": "Varnadhaara Health Organization offers specialized home nursing, dignified elderly care, and innovative holistic therapies in Kakinada.",
+    "bloggerUrl": "https://vhomindlinekkd.blogspot.com"
+  },
+  "users": [
+    {
+      "id": "u-1",
+      "name": "Reelux",
+      "email": "info.reelux@gmail.com",
+      "role": "Super Admin",
+      "status": "Active",
+      "password": "reelux12345"
+    },
+    {
+      "id": "u-2",
+      "name": "VHO Coordinator",
+      "email": "support@varnadhaara.org",
+      "role": "Support Agent",
+      "status": "Active",
+      "password": "admin12345"
+    }
+  ]
+}
