@@ -1,0 +1,36 @@
+{
+  "sessions": [],
+  "inquiries": [],
+  "pages": {
+    "about": {
+      "title": "About Varnadhaara Health Organization",
+      "subtitle": "Compassion, Dignity & Holistic Healing in Kakinada",
+      "description": "Led by Dr. Nandika Mahalakshmi Kumar, VHO is a registered NGO dedicated to geriatric care, home nursing, psychological consultancy, and holistic therapies.",
+      "imageUrl": "/uploads/1796362765475-6c3974c55a1c470788a02762496343e0.jpg"
+    },
+    "services": {
+      "title": "Our Spectrum of Care",
+      "subtitle": "Holistic & Clinical Therapies",
+      "description": "From Geriatric Care and Home Nursing to Reiki, Sujok, Bach Flower Therapy, Yoga, and Psychotherapy.",
+      "imageUrl": ""
+    },
+    "team": {
+      "title": "Our Experts & Leadership",
+      "subtitle": "Dedicated Healers & Specialists",
+      "description": "Meet our multidisciplinary team of psychologists, geriatric care specialists, and holistic therapists.",
+      "imageUrl": ""
+    },
+    "news": {
+      "title": "Awareness Blogs & Updates",
+      "subtitle": "Health Education & Community Stories",
+      "description": "Articles, wellness guides, and updates from our community outreach programs in Kakinada.",
+      "imageUrl": ""
+    },
+    "contact": {
+      "title": "Contact & Session Booking",
+      "subtitle": "We Are Here to Help",
+      "description": "Reach out to schedule a consultation, home nursing visit, or holistic therapy session.",
+      "imageUrl": ""
+    }
+  }
+}

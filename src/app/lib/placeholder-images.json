@@ -1,0 +1,53 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "elderly-care-hero",
+      "description": "Holistic healing approach in recovery and geriatric care",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592712/1127202414530368.webp",
+      "imageHint": "geriatric care"
+    },
+    {
+      "id": "reiki-healing",
+      "description": "Therapist performing reiki healing or counseling",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592712/11272024160008RT.webp",
+      "imageHint": "reiki therapy"
+    },
+    {
+      "id": "community-health",
+      "description": "Health camp in a rural community",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592712/1128202412331667.webp",
+      "imageHint": "medical camp"
+    },
+    {
+      "id": "upcoming-events",
+      "description": "Workshop and community gathering for health awareness",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592710/12232025141200v3.webp",
+      "imageHint": "health workshop"
+    },
+    {
+      "id": "founder-image",
+      "description": "Dr. Nandika Mahalakshmi Kumar Founder Portrait",
+      "imageUrl": "https://framerusercontent.com/images/uzKiLElOGyJKitaDTEz1gvWkcAA.png?scale-down-to=1024&width=1200&height=1800",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "founder-hero-image",
+      "description": "Dr. Nandika Mahalakshmi Kumar Hero Portrait",
+      "imageUrl": "https://framerusercontent.com/images/fKR4OcLvOM0WJVGrZgu6peYS9U.png?scale-down-to=1024&width=2480&height=3508",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "female-placeholder",
+      "description": "Female team member placeholder",
+      "imageUrl": "https://framerusercontent.com/images/r4rVDMzyGYOU4OTgMtfFPF7NENk.png?scale-down-to=1024&width=1200&height=1800",
+      "imageHint": "female doctor"
+    },
+    {
+      "id": "male-placeholder",
+      "description": "Male team member placeholder",
+      "imageUrl": "https://framerusercontent.com/images/uzKiLElOGyJKitaDTEz1gvWkcAA.png?scale-down-to=1024&width=1200&height=1800",
+      "imageHint": "male professional"
+    }
+  ]
+}
