@@ -784,9 +784,12 @@ export default function AdminPage() {
                     </SelectContent>
                   </Select>
                   <Input placeholder="Caption (e.g. VHO Event)" value={newGalleryItem.caption} onChange={(e) => setNewGalleryItem({ ...newGalleryItem, caption: e.target.value })} />
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 items-center">
                     <Input placeholder="Image URL" value={newGalleryItem.imageUrl} onChange={(e) => setNewGalleryItem({ ...newGalleryItem, imageUrl: e.target.value })} required />
-                    <label className="inline-flex items-center px-3 rounded-md bg-secondary text-secondary-foreground text-xs font-bold cursor-pointer shrink-0">
+                    {newGalleryItem.imageUrl && (
+                      <img src={newGalleryItem.imageUrl} alt="Preview" className="h-9 w-12 object-cover rounded border shrink-0 bg-muted" />
+                    )}
+                    <label className="inline-flex items-center px-3 h-9 rounded-md bg-secondary text-secondary-foreground text-xs font-bold cursor-pointer shrink-0">
                       <Upload className="h-4 w-4" />
                       <input
                         type="file"

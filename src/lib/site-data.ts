@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { supabaseReadSiteData, supabaseWriteSiteData } from './supabase';
 
 export interface SessionItem {
   id: string;
@@ -104,6 +105,8 @@ export function writeSiteData(data: SiteData): void {
   } catch {
     // Ignore local write errors on read-only serverless filesystems
   }
+
+  void supabaseWriteSiteData(data);
 
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPO;

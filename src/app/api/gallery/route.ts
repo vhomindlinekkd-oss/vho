@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { readSiteData, writeSiteData } from '@/lib/site-data';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 const DEFAULT_GALLERY = [
   { id: 'gal-hero-1', section: 'hero', caption: 'Slide 1: Pioneering Geriatric Care', imageUrl: 'https://res.cloudinary.com/sts56red/image/upload/v1795592712/1127202414530368.webp' },
   { id: 'gal-hero-2', section: 'hero', caption: 'Slide 2: Reiki & Holistic Therapy', imageUrl: 'https://res.cloudinary.com/sts56red/image/upload/v1795592712/11272024160008RT.webp' },
@@ -17,8 +20,8 @@ const DEFAULT_GALLERY = [
 
 export async function GET() {
   const data = readSiteData() as any;
-  const gallery = Array.isArray(data.gallery) && data.gallery.length > 0 ? data.gallery : DEFAULT_GALLERY;
-  return NextResponse.json({ gallery });
+  const gallery = Array.isArray(data.gallery) ? data.gallery : DEFAULT_GALLERY;
+  return NextResponse.json({ gallery }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
 }
 
 export async function POST(request: Request) {
@@ -54,7 +57,7 @@ export async function PUT(request: Request) {
   try {
     const body = await request.json();
     const data = readSiteData() as any;
-    const gallery = Array.isArray(data.gallery) && data.gallery.length > 0 ? data.gallery : [...DEFAULT_GALLERY];
+    const gallery = Array.isArray(data.gallery) ? data.gallery : [...DEFAULT_GALLERY];
     const idx = gallery.findIndex((g: any) => g.id === body.id);
     if (idx === -1) {
       return NextResponse.json({ error: 'Item not found' }, { status: 404 });
@@ -78,7 +81,7 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: 'Missing id' }, { status: 400 });
   }
   const data = readSiteData() as any;
-  const gallery = Array.isArray(data.gallery) && data.gallery.length > 0 ? data.gallery : [...DEFAULT_GALLERY];
+  const gallery = Array.isArray(data.gallery) ? data.gallery : [...DEFAULT_GALLERY];
   data.gallery = gallery.filter((g: any) => g.id !== id);
   writeSiteData(data);
   return NextResponse.json({ deleted: id });
