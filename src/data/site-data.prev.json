@@ -374,7 +374,7 @@
       "id": "gal-2",
       "section": "gallery",
       "caption": "Visual Diary 2: Community Care",
-      "imageUrl": "/uploads/1796448744491-WhatsApp_Image_2026-10-27_at_15.22.58__1_.jpeg"
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592711/11282024123052ty.webp"
     },
     {
       "id": "gal-3",
@@ -405,6 +405,16 @@
       "section": "gallery",
       "caption": "VHO Organization Logo",
       "imageUrl": "https://framerusercontent.com/images/Ha1gL06c5HabEEdIESUpJA3tw.png?width=400&height=350"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "blog-1796461445057",
+      "title": "test",
+      "summary": "testing 1243",
+      "link": "https://vhomindlinekkd.blogspot.com",
+      "thumbnail": "/uploads/1796461438853-70289937070_copy.jpg",
+      "published": "2026-12-05T09:04:05.057Z"
     }
   ]
 }

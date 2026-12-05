@@ -51,6 +51,9 @@ export default function AdminPage() {
   const [newGalleryItem, setNewGalleryItem] = useState({ section: 'gallery', caption: '', imageUrl: '' });
   const [testimonialsList, setTestimonialsList] = useState<{ id: string; name: string; rating: number; source: string; text: string }[]>([]);
   const [newTestimonial, setNewTestimonial] = useState({ name: '', rating: 5, source: 'Google Review', text: '' });
+  const [blogsList, setBlogsList] = useState<{ id: string; title: string; summary: string; link: string; thumbnail?: string }[]>([]);
+  const [newBlog, setNewBlog] = useState({ title: '', summary: '', link: 'https://vhomindlinekkd.blogspot.com', thumbnail: '' });
+  const [editingBlog, setEditingBlog] = useState<{ id: string; title: string; summary: string; link: string; thumbnail?: string } | null>(null);
   const [uploading, setUploading] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -104,7 +107,7 @@ export default function AdminPage() {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const [sessRes, inqRes, setRes, pagesRes, srvRes, teamRes, galRes, usrRes, revRes] = await Promise.all([
+      const [sessRes, inqRes, setRes, pagesRes, srvRes, teamRes, galRes, usrRes, revRes, blogRes] = await Promise.all([
         fetch('/api/sessions'),
         fetch('/api/inquiries'),
         fetch('/api/settings'),
@@ -114,6 +117,7 @@ export default function AdminPage() {
         fetch('/api/gallery'),
         fetch('/api/users'),
         fetch('/api/testimonials'),
+        fetch('/api/blogs'),
       ]);
       if (sessRes.ok) {
         const sData = await sessRes.json();
@@ -150,6 +154,10 @@ export default function AdminPage() {
       if (revRes.ok) {
         const rData = await revRes.json();
         setTestimonialsList(rData.testimonials || []);
+      }
+      if (blogRes.ok) {
+        const bData = await blogRes.json();
+        setBlogsList(bData.customPosts || []);
       }
     } finally {
       setLoading(false);
@@ -363,6 +371,7 @@ export default function AdminPage() {
               { id: 'services', label: `Services (${servicesList.length})`, icon: Plus },
               { id: 'team', label: `Team (${teamList.length})`, icon: Users },
               { id: 'testimonials', label: `Testimonials (${testimonialsList.length})`, icon: MessageSquare },
+              { id: 'blogs', label: `Blogs (${blogsList.length})`, icon: FileText },
               { id: 'analytics', label: 'Analytics', icon: BarChart3 },
               { id: 'users', label: 'Users & RBAC', icon: Users },
               { id: 'security', label: 'Audit & Export', icon: ShieldCheck },
@@ -1144,6 +1153,137 @@ export default function AdminPage() {
                   <Button variant="destructive" size="sm" onClick={async () => { await fetch(`/api/testimonials?id=${encodeURIComponent(rev.id)}`, { method: 'DELETE' }); fetchData(); }}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="blogs" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg font-black uppercase text-primary">Manage Blogs (/news)</CardTitle>
+                <CardDescription>Add, edit, or delete blog posts shown alongside your Google Blogger feed.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    const res = await fetch('/api/blogs', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(newBlog),
+                    });
+                    if (res.ok) {
+                      setNewBlog({ title: '', summary: '', link: 'https://vhomindlinekkd.blogspot.com', thumbnail: '' });
+                      fetchData();
+                    }
+                  }}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                >
+                  <Input placeholder="Blog Title" value={newBlog.title} onChange={(e) => setNewBlog({ ...newBlog, title: e.target.value })} required />
+                  <Input placeholder="Article URL" value={newBlog.link} onChange={(e) => setNewBlog({ ...newBlog, link: e.target.value })} />
+                  <Input placeholder="Summary" value={newBlog.summary} onChange={(e) => setNewBlog({ ...newBlog, summary: e.target.value })} className="sm:col-span-2" />
+                  <div className="sm:col-span-2 flex flex-col sm:flex-row gap-2 items-start sm:items-center">
+                    <Input placeholder="Image URL (or upload a file)" value={newBlog.thumbnail} onChange={(e) => setNewBlog({ ...newBlog, thumbnail: e.target.value })} className="flex-1" />
+                    <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-md border bg-muted hover:bg-muted/80 text-xs font-bold shrink-0">
+                      <Upload className="h-4 w-4" /> Upload Image
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const f = e.target.files?.[0];
+                          if (!f) return;
+                          const fd = new FormData();
+                          fd.append('file', f);
+                          const r = await fetch('/api/upload', { method: 'POST', body: fd });
+                          if (r.ok) {
+                            const data = await r.json();
+                            if (data?.url) setNewBlog({ ...newBlog, thumbnail: data.url });
+                          }
+                        }}
+                      />
+                    </label>
+                    {newBlog.thumbnail && (
+                      <img src={newBlog.thumbnail} alt="Preview" className="h-10 w-14 object-cover rounded border shrink-0" />
+                    )}
+                  </div>
+                  <Button type="submit" className="font-black uppercase sm:col-span-2">
+                    <Plus className="h-4 w-4 mr-2" /> Publish Blog Post
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+            <div className="space-y-3">
+              {blogsList.map((b) => (
+                <Card key={b.id} className="p-4">
+                  {editingBlog?.id === b.id ? (
+                    <form
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        const res = await fetch('/api/blogs', {
+                          method: 'PUT',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify(editingBlog),
+                        });
+                        if (res.ok) {
+                          setEditingBlog(null);
+                          fetchData();
+                        }
+                      }}
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                    >
+                      <Input value={editingBlog.title} onChange={(e) => setEditingBlog({ ...editingBlog, title: e.target.value })} placeholder="Title" required />
+                      <Input value={editingBlog.link} onChange={(e) => setEditingBlog({ ...editingBlog, link: e.target.value })} placeholder="Article URL" />
+                      <Input value={editingBlog.summary} onChange={(e) => setEditingBlog({ ...editingBlog, summary: e.target.value })} placeholder="Summary" className="sm:col-span-2" />
+                      <div className="sm:col-span-2 flex flex-col sm:flex-row gap-2 items-start sm:items-center">
+                        <Input value={editingBlog.thumbnail || ''} onChange={(e) => setEditingBlog({ ...editingBlog, thumbnail: e.target.value })} placeholder="Image URL (or upload)" className="flex-1" />
+                        <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-md border bg-muted hover:bg-muted/80 text-xs font-bold shrink-0">
+                          <Upload className="h-4 w-4" /> Upload Image
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={async (e) => {
+                              const f = e.target.files?.[0];
+                              if (!f) return;
+                              const fd = new FormData();
+                              fd.append('file', f);
+                              const r = await fetch('/api/upload', { method: 'POST', body: fd });
+                              if (r.ok) {
+                                const data = await r.json();
+                                if (data?.url) setEditingBlog({ ...editingBlog, thumbnail: data.url });
+                              }
+                            }}
+                          />
+                        </label>
+                      </div>
+                      <div className="flex gap-2 sm:col-span-2">
+                        <Button type="submit" size="sm" className="font-bold"><Save className="h-4 w-4 mr-1" /> Save</Button>
+                        <Button type="button" size="sm" variant="outline" onClick={() => setEditingBlog(null)}>Cancel</Button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {b.thumbnail && (
+                          <img src={b.thumbnail} alt={b.title} className="h-12 w-16 object-cover rounded border shrink-0" />
+                        )}
+                        <div className="min-w-0">
+                          <h3 className="font-black text-primary uppercase truncate">{b.title}</h3>
+                          <p className="text-xs text-muted-foreground line-clamp-2">{b.summary}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <Button variant="outline" size="sm" onClick={() => setEditingBlog(b)} aria-label={`Edit ${b.title}`}>
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button variant="destructive" size="sm" onClick={async () => { await fetch(`/api/blogs?id=${encodeURIComponent(b.id)}`, { method: 'DELETE' }); fetchData(); }} aria-label={`Delete ${b.title}`}>
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                 </Card>
               ))}
             </div>

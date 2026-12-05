@@ -37,9 +37,11 @@ export default function LandingPage() {
   const [upcomingEvents, setUpcomingEvents] = useState<any[]>([]);
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [googleReviewsUrl, setGoogleReviewsUrl] = useState('https://maps.app.goo.gl/6QHhN3RUqsynaNKP7');
+  const [dynamicHeroImages, setDynamicHeroImages] = useState<string[]>([]);
+  const [dynamicGalleryImages, setDynamicGalleryImages] = useState<{ id: string; url: string }[]>([]);
 
   useEffect(() => {
-    fetch('/api/sessions')
+    fetch('/api/sessions', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data.sessions)) {
@@ -47,11 +49,22 @@ export default function LandingPage() {
         }
       })
       .catch(() => {});
-    fetch('/api/testimonials')
+    fetch('/api/testimonials', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data.testimonials)) setTestimonials(data.testimonials);
         if (data.googleReviewsUrl) setGoogleReviewsUrl(data.googleReviewsUrl);
+      })
+      .catch(() => {});
+    fetch('/api/gallery', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.gallery)) {
+          const hero = data.gallery.filter((g: any) => g.section === 'hero').map((g: any) => g.imageUrl).filter(Boolean);
+          const gal = data.gallery.filter((g: any) => g.section === 'gallery').map((g: any) => ({ id: g.id, url: g.imageUrl })).filter((g: any) => g.url);
+          if (hero.length > 0) setDynamicHeroImages(hero);
+          if (gal.length > 0) setDynamicGalleryImages(gal);
+        }
       })
       .catch(() => {});
   }, []);
@@ -197,7 +210,7 @@ export default function LandingPage() {
                     </div>
                     <div className="relative h-full min-h-[350px] bg-muted/10 flex items-center justify-center overflow-hidden">
                       <Image
-                        src={img?.imageUrl || 'https://picsum.photos/seed/vho/800/600'}
+                        src={dynamicHeroImages[index] || img?.imageUrl || 'https://picsum.photos/seed/vho/800/600'}
                         alt={slide.title}
                         fill
                         className="object-fill"
@@ -284,7 +297,7 @@ export default function LandingPage() {
               className="w-full max-w-[1400px] mx-auto"
             >
               <CarouselContent className="m-0 items-center">
-                {galleryImages.map((img, index) => (
+                {(dynamicGalleryImages.length > 0 ? dynamicGalleryImages : galleryImages).map((img, index) => (
                   <CarouselItem key={img.id} className="p-2 sm:p-4 basis-full sm:basis-[90%] md:basis-[80%] lg:basis-[75%]">
                     <div 
                       className={cn(

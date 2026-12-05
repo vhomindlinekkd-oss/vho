@@ -111,29 +111,32 @@ export default function NewsPage() {
     setLoading(true);
     setError(null);
     let blogUrl = 'https://vhomindlinekkd.blogspot.com';
+    const combined: any[] = [];
     try {
       const response = await fetch('/api/blogs', { cache: 'no-store' });
       if (response.ok) {
         const data = await response.json();
         if (data.bloggerUrl) blogUrl = data.bloggerUrl;
         if (Array.isArray(data.posts) && data.posts.length > 0) {
-          setPosts(
-            data.posts.map((p: any) => ({
+          combined.push(
+            ...data.posts.map((p: any) => ({
               id: p.id,
               title: p.title,
               published: p.published ? new Date(p.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
               url: p.link,
               snippet: p.summary,
-              thumbnail: 'https://res.cloudinary.com/sts56red/image/upload/v1795592712/1128202412331667.webp',
-              author: 'VHO Blogger',
+              thumbnail: p.thumbnail || 'https://res.cloudinary.com/sts56red/image/upload/v1795592712/1128202412331667.webp',
+              author: 'VHO Admin',
               commentCount: 0,
             }))
           );
-          return;
         }
       }
-      const jsonpPosts = await loadBloggerJsonp(blogUrl);
-      setPosts(jsonpPosts);
+      if (combined.length === 0) {
+        const jsonpPosts = await loadBloggerJsonp(blogUrl);
+        combined.push(...jsonpPosts);
+      }
+      setPosts(combined);
     } catch {
       const jsonpPosts = await loadBloggerJsonp(blogUrl);
       setPosts(jsonpPosts);
