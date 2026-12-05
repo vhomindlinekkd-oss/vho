@@ -97,7 +97,7 @@ export default function NewsPage() {
           })
         );
       };
-      script.src = `${blogUrl.replace(/\/+$/, '')}/feeds/posts/default?alt=json-in-script&max-results=12&callback=${cbName}`;
+      script.src = `${blogUrl.replace(/\/+$/, '')}/feeds/posts/default?alt=json-in-script&max-results=12&_=${Date.now()}&callback=${cbName}`;
       script.onerror = () => {
         clearTimeout(timer);
         delete (window as any)[cbName];
@@ -112,7 +112,7 @@ export default function NewsPage() {
     setError(null);
     let blogUrl = 'https://vhomindlinekkd.blogspot.com';
     try {
-      const response = await fetch('/api/blogs');
+      const response = await fetch('/api/blogs', { cache: 'no-store' });
       if (response.ok) {
         const data = await response.json();
         if (data.bloggerUrl) blogUrl = data.bloggerUrl;

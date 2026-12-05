@@ -1,17 +1,5 @@
 {
-  "sessions": [
-    {
-      "id": "sess-1796393614405",
-      "title": "test",
-      "month": "DEC",
-      "day": "20",
-      "year": "2026",
-      "time": "10:00 AM - 11:30 AM",
-      "location": "VHO Holistic Center, Kakinada",
-      "category": "Holistic Therapy",
-      "link": "/contact"
-    }
-  ],
+  "sessions": [],
   "inquiries": [],
   "pages": {
     "about": {
@@ -332,6 +320,91 @@
       "role": "Support Agent",
       "status": "Active",
       "password": "admin12345"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "rev-1",
+      "name": "Lakshmi Narayana",
+      "rating": 5,
+      "source": "Google Review",
+      "text": "Compassionate geriatric care and genuine holistic healing. Dr. Nandika Mahalakshmi Kumar and her team take extraordinary care of elders in Kakinada."
+    },
+    {
+      "id": "rev-2",
+      "name": "Padmavathi Devi",
+      "rating": 5,
+      "source": "Google Review",
+      "text": "Reiki and Bach Flower therapy sessions brought immense peace and recovery for my family. Very supportive staff and calm environment."
+    },
+    {
+      "id": "rev-3",
+      "name": "Subba Rao",
+      "rating": 5,
+      "source": "Google Review",
+      "text": "Best home nursing and senior wellness support in East Godavari. Highly trustworthy NGO dedicated to community health."
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-hero-1",
+      "section": "hero",
+      "caption": "Slide 1: Pioneering Geriatric Care",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592712/1127202414530368.webp"
+    },
+    {
+      "id": "gal-hero-2",
+      "section": "hero",
+      "caption": "Slide 2: Reiki & Holistic Therapy",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592712/11272024160008RT.webp"
+    },
+    {
+      "id": "gal-hero-3",
+      "section": "hero",
+      "caption": "Slide 3: Community Health Camp",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592712/1128202412331667.webp"
+    },
+    {
+      "id": "gal-1",
+      "section": "gallery",
+      "caption": "Visual Diary 1: Health Workshop",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592710/12232025141200v3.webp"
+    },
+    {
+      "id": "gal-2",
+      "section": "gallery",
+      "caption": "Visual Diary 2: Community Care",
+      "imageUrl": "/uploads/1796448744491-WhatsApp_Image_2026-10-27_at_15.22.58__1_.jpeg"
+    },
+    {
+      "id": "gal-3",
+      "section": "gallery",
+      "caption": "Visual Diary 3: VHO Outreach",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592711/11282024121209op.webp"
+    },
+    {
+      "id": "gal-4",
+      "section": "gallery",
+      "caption": "Visual Diary 4: Holistic Session",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795592710/11272024145200IO.webp"
+    },
+    {
+      "id": "gal-5",
+      "section": "gallery",
+      "caption": "VHO Community Group",
+      "imageUrl": "https://res.cloudinary.com/sts56red/image/upload/v1795603318/WhatsApp_Image_2026-10-27_at_15.23.47_1.jpg"
+    },
+    {
+      "id": "gal-founder",
+      "section": "gallery",
+      "caption": "Founder: Dr. Nandika Mahalakshmi Kumar",
+      "imageUrl": "https://framerusercontent.com/images/fKR4OcLvOM0WJVGrZgu6peYS9U.png?scale-down-to=1024&width=2480&height=3508"
+    },
+    {
+      "id": "gal-logo",
+      "section": "gallery",
+      "caption": "VHO Organization Logo",
+      "imageUrl": "https://framerusercontent.com/images/Ha1gL06c5HabEEdIESUpJA3tw.png?width=400&height=350"
     }
   ]
 }
