@@ -819,6 +819,32 @@ export default function AdminPage() {
                       <img src={g.imageUrl} alt={g.caption} className="h-24 w-full object-cover rounded-lg" />
                       <p className="text-[11px] font-bold truncate">{g.section === 'hero' ? 'Hero' : 'Gallery'}: {g.caption}</p>
                       <div className="flex gap-1">
+                        <Input
+                          value={g.imageUrl}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setGalleryList((prev) => prev.map((item) => (item.id === g.id ? { ...item, imageUrl: val } : item)));
+                          }}
+                          placeholder="Paste Image URL"
+                          className="h-7 text-[11px] px-2"
+                        />
+                        <Button
+                          type="button"
+                          size="sm"
+                          className="h-7 text-[11px] px-2 shrink-0"
+                          onClick={async () => {
+                            await fetch('/api/gallery', {
+                              method: 'PUT',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({ id: g.id, imageUrl: g.imageUrl }),
+                            });
+                            fetchData();
+                          }}
+                        >
+                          <Save className="h-3 w-3" />
+                        </Button>
+                      </div>
+                      <div className="flex gap-1">
                         <label className="flex-1 inline-flex items-center justify-center h-7 text-xs font-bold rounded-md bg-secondary text-secondary-foreground cursor-pointer hover:opacity-90">
                           <Upload className="h-3 w-3 mr-1" /> Replace
                           <input

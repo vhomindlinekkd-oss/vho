@@ -136,3 +136,16 @@ export function writeSiteData(data: SiteData): void {
       .catch(() => {});
   }
 }
+
+export async function readSiteDataAsync(): Promise<SiteData> {
+  const remote = await supabaseReadSiteData<SiteData>();
+  if (remote && typeof remote === 'object') {
+    return { ...readSiteData(), ...remote };
+  }
+  return readSiteData();
+}
+
+export async function writeSiteDataAsync(data: SiteData): Promise<void> {
+  writeSiteData(data);
+  await supabaseWriteSiteData(data);
+}

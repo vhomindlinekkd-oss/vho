@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { readSiteData, writeSiteData } from '@/lib/site-data';
+import { readSiteDataAsync, writeSiteDataAsync } from '@/lib/site-data';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +19,7 @@ const DEFAULT_GALLERY = [
 ];
 
 export async function GET() {
-  const data = readSiteData() as any;
+  const data = (await readSiteDataAsync()) as any;
   const gallery = Array.isArray(data.gallery) ? data.gallery : DEFAULT_GALLERY;
   return NextResponse.json({ gallery }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
 }
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   }
   try {
     const body = await request.json();
-    const data = readSiteData() as any;
+    const data = (await readSiteDataAsync()) as any;
     const gallery = Array.isArray(data.gallery) && data.gallery.length > 0 ? data.gallery : [...DEFAULT_GALLERY];
     const item = {
       id: `gal-${Date.now()}`,
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     }
     gallery.push(item);
     data.gallery = gallery;
-    writeSiteData(data);
+    await writeSiteDataAsync(data);
     return NextResponse.json({ item }, { status: 201 });
   } catch {
     return NextResponse.json({ error: 'Failed to add image' }, { status: 400 });
@@ -56,7 +56,7 @@ export async function PUT(request: Request) {
   }
   try {
     const body = await request.json();
-    const data = readSiteData() as any;
+    const data = (await readSiteDataAsync()) as any;
     const gallery = Array.isArray(data.gallery) ? data.gallery : [...DEFAULT_GALLERY];
     const idx = gallery.findIndex((g: any) => g.id === body.id);
     if (idx === -1) {
@@ -64,7 +64,7 @@ export async function PUT(request: Request) {
     }
     gallery[idx] = { ...gallery[idx], ...body };
     data.gallery = gallery;
-    writeSiteData(data);
+    await writeSiteDataAsync(data);
     return NextResponse.json({ item: gallery[idx] });
   } catch {
     return NextResponse.json({ error: 'Failed to update image' }, { status: 400 });
@@ -80,9 +80,9 @@ export async function DELETE(request: Request) {
   if (!id) {
     return NextResponse.json({ error: 'Missing id' }, { status: 400 });
   }
-  const data = readSiteData() as any;
+  const data = (await readSiteDataAsync()) as any;
   const gallery = Array.isArray(data.gallery) ? data.gallery : [...DEFAULT_GALLERY];
   data.gallery = gallery.filter((g: any) => g.id !== id);
-  writeSiteData(data);
+  await writeSiteDataAsync(data);
   return NextResponse.json({ deleted: id });
 }
